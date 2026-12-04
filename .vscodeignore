@@ -10,7 +10,7 @@ next2d-development-assistant/**
 !node_modules/next2d-development-mcp/**
 **/*.test.ts
 **/*.map
-eslint.config.mjs
+.oxlintrc.json
 tsconfig.json
 vitest.config.ts
 SECURITY.md

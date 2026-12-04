@@ -2,7 +2,7 @@ import { toPascalCase } from "../utils.js";
 
 export function generateInterface(
     name: string,
-    properties: Array<{ name: string; type: string }> = []
+    properties: Array<{ "name": string; "type": string }> = []
 ): string {
     const pascal = toPascalCase(name);
     const interfaceName = pascal.startsWith("I") ? pascal : `I${pascal}`;

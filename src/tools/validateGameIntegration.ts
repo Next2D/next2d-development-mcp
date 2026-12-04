@@ -4,8 +4,8 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 
 export interface GameIntegrationReport {
-    issues: string[];
-    ok: string[];
+    "issues": string[];
+    "ok": string[];
 }
 
 function walkTsFiles(dir: string): string[] {
@@ -56,7 +56,7 @@ function collectNumericConstants(root: string): Map<string, number> {
     return values;
 }
 
-function getBoardPixels(constants: Map<string, number>): { width: number; height: number } | null {
+function getBoardPixels(constants: Map<string, number>): { "width": number; "height": number } | null {
     const pairs = [
         ["BOARD_PIXEL_WIDTH", "BOARD_PIXEL_HEIGHT"],
         ["PLAYFIELD_PIXEL_WIDTH", "PLAYFIELD_PIXEL_HEIGHT"]

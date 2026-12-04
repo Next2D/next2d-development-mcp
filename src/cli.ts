@@ -15,16 +15,16 @@ const __dirname = path.dirname(__filename);
 export const CLI_COMMANDS = ["add-resource", "list-resources"];
 
 export interface AddResourceOptions {
-    source: string;
-    name?: string;
-    description?: string;
-    category?: string;
-    target?: string;
-    skill?: string;
-    readme?: string;
-    force?: boolean;
-    updateSkill?: boolean;
-    updateReadme?: boolean;
+    "source": string;
+    "name"?: string;
+    "description"?: string;
+    "category"?: string;
+    "target"?: string;
+    "skill"?: string;
+    "readme"?: string;
+    "force"?: boolean;
+    "updateSkill"?: boolean;
+    "updateReadme"?: boolean;
 }
 
 export function defaultSkillPath(): string {
@@ -42,8 +42,8 @@ export function defaultReadmePath(): string {
 }
 
 interface ParsedArgs {
-    positional: string[];
-    flags: Record<string, string | boolean>;
+    "positional": string[];
+    "flags": Record<string, string | boolean>;
 }
 
 function parseArgs(argv: string[]): ParsedArgs {
@@ -224,7 +224,7 @@ export function listResources(): number {
     const resources = discoverResources();
 
     console.log("Available Next2D resources:\n");
-    const printEntry = (res: DiscoveredResource | { uri: string; description: string }): void => {
+    const printEntry = (res: DiscoveredResource | { "uri": string; "description": string }): void => {
         console.log(`  ${res.uri}`);
         console.log(`      ${res.description}`);
     };
