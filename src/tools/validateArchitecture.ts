@@ -4,12 +4,12 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { viewDirCandidates } from "../utils.js";
 
-function checkDir(base: string, dir: string): { exists: boolean; path: string } {
+function checkDir(base: string, dir: string): { "exists": boolean; "path": string } {
     const full = path.join(base, dir);
     return { "exists": fs.existsSync(full), "path": full };
 }
 
-function checkFile(base: string, file: string): { exists: boolean; path: string } {
+function checkFile(base: string, file: string): { "exists": boolean; "path": string } {
     const full = path.join(base, file);
     return { "exists": fs.existsSync(full), "path": full };
 }
@@ -27,8 +27,8 @@ const FLASH_KEY_HINTS: Record<string, string> = {
 };
 
 export interface StageJsonReport {
-    issues: string[];
-    ok: string[];
+    "issues": string[];
+    "ok": string[];
 }
 
 /**

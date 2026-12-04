@@ -20,7 +20,7 @@ function walkDir(dir: string, suffix: string, results: string[] = []): string[] 
 function fileStatus(
     base: string,
     relativePath: string
-): { exists: boolean; lines: number; path: string } {
+): { "exists": boolean; "lines": number; "path": string } {
     const full = path.join(base, relativePath);
     if (!fs.existsSync(full)) {
         return { "exists": false, "lines": 0, "path": relativePath };

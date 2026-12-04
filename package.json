@@ -1,15 +1,15 @@
 {
   "name": "next2d-development-mcp",
   "displayName": "Next2D Development MCP",
-  "version": "1.7.5",
+  "version": "1.8.0",
   "description": "MCP server for Next2D application development assistance",
   "type": "module",
   "author": "Toshiyuki Ienaga <ienaga@next2d.app>",
   "publisher": "next2d",
   "license": "MIT",
   "engines": {
-    "vscode": "^1.144.0",
-    "node": "^24.0.0"
+    "vscode": "^1.146.0",
+    "node": ">=24.0.0"
   },
   "homepage": "https://next2d.app",
   "bugs": "https://github.com/Next2D/next2d-development-mcp/issues",
@@ -24,7 +24,7 @@
     "copy-refs": "node -e \"const fs=require('fs');const p=require('path');const roots=[p.join('next2d-development-assistant','skills','next2d-development-assistant','references'),p.join('next2d-development-assistant','.github','skills','references'),p.join('.github','skills','references')];const src=roots.find((dir)=>fs.existsSync(dir));if(!src){throw new Error('Reference directory not found. Expected next2d-development-assistant/skills/next2d-development-assistant/references');}const dst=p.join('dist','references');fs.rmSync(dst,{recursive:true,force:true});fs.mkdirSync(dst,{recursive:true});fs.readdirSync(src).filter((f)=>f.endsWith('.md')).forEach((f)=>fs.copyFileSync(p.join(src,f),p.join(dst,f)));console.log('Copied references from '+src+' to dist/references/');\"",
     "start": "node dist/index.js",
     "dev": "tsc --watch",
-    "lint": "eslint src/ --ignore-pattern '*.test.ts'",
+    "lint": "oxlint --type-aware src",
     "test": "vitest run",
     "preadd-resource": "tsc",
     "add-resource": "node dist/index.js add-resource",
@@ -61,16 +61,13 @@
     "@modelcontextprotocol/sdk": "^1.32.2"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
-    "@types/node": "^26.6.6",
-    "@types/vscode": "^1.144.0",
-    "@typescript-eslint/eslint-plugin": "^8.72.1",
-    "@typescript-eslint/parser": "^8.72.1",
-    "@vscode/vsce": "^4.1.0",
-    "eslint": "^10.14.0",
-    "eslint-plugin-unused-imports": "^4.4.1",
-    "globals": "^17.14.0",
-    "typescript": "^6.0.3",
-    "vitest": "^5.0.5"
+    "@stylistic/eslint-plugin": "^6.0.1",
+    "@types/node": "^26.6.11",
+    "@types/vscode": "^1.146.0",
+    "@vscode/vsce": "^4.1.1",
+    "oxlint": "^1.96.0",
+    "oxlint-tsgolint": "^7.0.2009",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }

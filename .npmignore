@@ -6,7 +6,7 @@ next2d-development-assistant
 .gitignore
 .gitmodules
 .vscodeignore
-eslint.config.mjs
+.oxlintrc.json
 tsconfig.json
 vitest.config.ts
 SECURITY.md

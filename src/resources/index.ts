@@ -9,10 +9,10 @@ const __dirname = path.dirname(__filename);
 export const PROJECT_ROOT = path.resolve(__dirname, "..", "..");
 
 export interface DiscoveredResource {
-    name: string;
-    uri: string;
-    description: string;
-    filePath: string;
+    "name": string;
+    "uri": string;
+    "description": string;
+    "filePath": string;
 }
 
 /**
